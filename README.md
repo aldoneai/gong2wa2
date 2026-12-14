@@ -5,6 +5,9 @@ English | [繁體中文](README.zh-HK.md)
 Makes your AI agent write colloquial Hong Kong Cantonese instead of written Chinese.
 A rules file plus a lexicon. The agent loads them before writing and audits its own draft. No fine-tuning, no GPU. MIT licensed.
 
+![Same customer reply without the skill (written-style Chinese) and with the skill (spoken Cantonese)](assets/before-after-en.png)
+[中文對比圖](assets/before-after-zh.png)
+
 ## Install
 
 ```bash

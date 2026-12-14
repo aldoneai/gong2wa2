@@ -5,6 +5,9 @@
 令你個 AI agent 覆客寫返港式廣東話口語，唔再出書面語。
 一份規則加一份對照表，agent 寫之前載入、寫完自己審一次。唔使 fine-tune、唔使 GPU，MIT 授權。
 
+![同一個回覆，冇裝 skill 同有裝 skill](assets/before-after-zh.png)
+[English version](assets/before-after-en.png)
+
 ## 安裝
 
 ```bash
