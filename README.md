@@ -1,11 +1,9 @@
-# gong2wa2 🇭🇰
+# gong2wa2: Cantonese writing skill for AI agents
 
-*cantonese-writing — the Hong Kong Cantonese skill for AI agents*
+English | [繁體中文](README.zh-HK.md)
 
-**令你個 AI agent 覆客似香港人。**
-*Hong Kong Cantonese for customer-facing agents. MIT, commercial use OK.*
-
-你叫 AI 用廣東話覆客，成日出書面語 — 香港人一眼睇穿。呢個 skill 令 agent 講返地道港式口語：唔使 fine-tune、唔使 GPU、免授權費。
+Makes your AI agent write colloquial Hong Kong Cantonese instead of written Chinese.
+A rules file plus a lexicon. The agent loads them before writing and audits its own draft. No fine-tuning, no GPU. MIT licensed.
 
 ## Install
 
@@ -13,41 +11,56 @@
 npx skills add https://github.com/aldoneai/gong2wa2 --skill cantonese-writing
 ```
 
-已測：Claude Code / OpenClaw agent framework + glm / Claude / GPT / DeepSeek 等 model。MIT license，skill 文字商業用途 OK。
+## Usage
 
-## Before / After（eval 實錄節錄，全文 + 每組 model 標明見 docs/before-after.md）
+After installing, ask your agent for Cantonese as usual, for example:
 
-**退款要求：**
-> ❌ 您好，感謝您聯絡。根據我哋嘅退換政策，產品係唔設退款嘅。如果您想了解多啲細節…（官腔 + 自己解釋政策）
-> ✅ 客人你好，唔好意思聽到你咁唔開心😔 退款嘅事我會幫你轉同事親自跟進，麻煩你俾返姓名同聯絡電話…（人味 + 正確升級真人）
+> Reply to this customer in colloquial Cantonese: they are asking when their order will arrive.
 
-**傳媒查詢：**
-> ❌ 您好！多謝您嘅查詢。您可以…或者您都可以留低您嘅姓名…（五個「您」）
-> ✅ 你好！多謝你對我哋嘅關注～呢啲資料我唔可以即刻答你，麻煩你留低姓名同電話，同事會親自聯絡你傾詳情啊！
+The agent loads the lexicon, drafts, checks the draft against a checklist, and outputs only the final text.
+To check that it works, run the same prompt before and after installing and compare.
 
-（完整對照 + 第三組：`docs/before-after.md`）
+## Before and after
+
+Without the skill, models often produce written Chinese: formal pronouns (您), written function words (的, 是, 我們) and Mandarin vocabulary. With the skill, the agent uses the forms Hongkongers actually type (你, 嘅, 係, 我哋).
+
+Customer voice reply, order shipped:
+
+> Without: 您好，您的訂單已經發出，運費為30元，預計兩至三天內送達，謝謝您的耐心等待。
+>
+> With: 你好呀！你張單已經寄咗出去喇。運費係三十蚊，大約兩三日就到㗎喇。有咩問題隨時搵我哋啊，唔使客氣！
+
+More examples are in [examples/](examples/).
 
 ## Evidence
 
-- LLM-judge 盲評（cross-family，評審唔評自己廠）：創作題 skill vs base — GPT-5.4 20:0、DeepSeek 26:4、Claude 15:5（raw data 隨 repo 附）。CS 自建題庫 18 題：skill + overlay 規則後全五項指標 clean 由 38/54 → 47/54（overlay 屬 experimental，仲有 7 題唔過，明細見 docs）
-- 真人盲測：進行中（n≥20 香港人 A/B），結果出咗即刻喺本頁公佈
-- 已用於香港美容品牌 WhatsApp/IG 客服 production 環境 [待補：客戶書面同意]（內部版本，開源版由佢派生）
+- No human blind test has been run yet.
 
-## 入面有乜
+## What is inside
 
-- **88 行書面語→口語 lexicon**（您好→你好、我們→我哋、非常抱歉→真係唔好意思…）
-- **普通話用語 banned list**（視頻/質量/立馬，見到即改）
-- **兩段式生成 + 自我 audit**：起草 → 對 checklist 自檢 → 出稿（設計上 checklist 唔輸出俾客睇）
-- **TTS 稿前處理規則**：數字讀法、品牌名逐字母、短句化（連住 zh-HK 語音先自然）
-- **CS overlay 範本**（experimental）：事實閘（冇數據就問，唔老作）、四種情況先轉真人、規則要求唔作醫療承諾
+- **Lexicon** (`references/lexicon.md`): 60 written-to-colloquial mappings, 20 Mandarin-isms to replace, 24 colloquial words
+- **Particle rules** and 18 common written-Chinese traps (`SKILL.md` section 1)
+- **10 before/after pairs** (`SKILL.md` section 2)
+- **Two-pass generation**: draft, self-audit against a checklist, output only the final text (`SKILL.md` section 3)
+- **5-point QC rubric** with a shipping threshold of 4 (`SKILL.md` section 4)
+- **Pre-processing rules for Cantonese TTS scripts** (`SKILL.md` section 5)
 
-## Limitations（老實講）
+The skill body is written in Cantonese because the rules need Cantonese examples.
 
-- 真人盲測樣本量：待補
-- STT（SenseVoice/whisper）同 TTS（edge-tts）模組屬 experimental
-- lexicon 香港口語會過時 — 歡迎 PR 加詞
-- eval 全部係 LLM-judge + 自建題庫，真人盲測結果另行公佈
-- overlay 模組屬 experimental；STT/TTS 模組屬 experimental（edge-tts 為非官方接口，商用自行評估條款）
-- 只測過上文列明嘅 model 同 framework，其他表現唔保證
+## Limitations
 
-MIT License. Cantonese is chronically underserved in AI — help fix that.
+- These are prompt-level rules. A model will not follow them every time. Have a native speaker spot-check important customer-facing text.
+- Evaluation so far is LLM-judged on a self-built question set. No human blind test has been run yet.
+- The install command was verified with the skills CLI. Behaviour across agent frameworks and models has not been tested systematically.
+- Slang expires. The lexicon needs regular updates. PRs welcome.
+- Speech recognition and speech synthesis are not part of this open-source skill.
+
+## Help and contributing
+
+- Unnatural sentence or typo: open an [issue](https://github.com/aldoneai/gong2wa2/issues).
+- New entries or examples: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Maintained by Digital Know How Limited.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
