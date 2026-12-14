@@ -1,5 +1,5 @@
 # 書面語 → 口語 Lexicon（cantonese-writing companion）
-*Open-source edition · 建議每月由社群熱帖 curate 更新（slang freshness loop）*
+*Open-source edition · 口語用字會過時，歡迎社群透過 PR 更新*
 
 ## A. 核心對照表（60 entries）
 
