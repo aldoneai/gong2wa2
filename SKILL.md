@@ -1,6 +1,6 @@
 ---
 name: cantonese-writing
-description: Write authentic Hong Kong colloquial Cantonese (social posts, voice scripts, customer messages, ad copy). Use when writing any Cantonese colloquial content or preparing Cantonese TTS scripts — includes style rules, written-Chinese drift correction, few-shot bank, two-pass generation, QC rubric, and TTS pre-processing.
+description: "Write authentic Hong Kong colloquial Cantonese (customer replies, WhatsApp messages, social posts, voice scripts, ad copy). Use when the user asks for Cantonese, 廣東話, 粵語 or 港式口語, asks to rewrite written Chinese (書面語) into spoken Cantonese, or needs a Cantonese TTS script. Includes style rules, written-Chinese drift correction, few-shot bank, two-pass generation, QC rubric and TTS pre-processing."
 license: MIT
 ---
 
