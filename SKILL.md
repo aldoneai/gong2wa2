@@ -8,7 +8,7 @@ license: MIT
 
 **核心原則：LLM 預設會 drift 返書面中文／普通話語序。呢個 skill 嘅任務係逼佢寫「香港人真係會打出嚟」嘅字。**
 
-Companion reference：`references/lexicon.md`（60+ 書面語→口語對照 + banned Mandarin-isms）— 寫任何 output 前載入。
+Companion reference：`references/lexicon.md`（60 行書面語→口語對照 + 20 行 banned Mandarin-isms）— 寫任何 output 前載入。
 
 ---
 
