@@ -14,4 +14,4 @@
 > 唔好意思要你等多陣！有咩想傾隨時搵我。
 
 要點：口語底 + professional tone 並存；英文淨係夾名詞（update/project）；語氣真誠唔官腔。
-QC score: 5/5。
+
