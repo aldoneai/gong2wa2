@@ -1,5 +1,5 @@
-# before-after 對照（eval 實錄節錄；「…」= 節錄，全文 = GCZ lab raw JSON，隨 repo docs 附）
-*HEVO 2026-11-18 | 數據來源：GCZ Lab kit_uplift_cs_v3.json（12 model × 18 CS 場景，base vs kit，cross-family 評審）| 全部係真實輸出，一字冇改*
+# before-after 對照（eval 實錄節錄）
+*2026-11-18 | 12 個 model × 18 個客服情景，冇裝同有裝各答一次，由唔同廠嘅 model 交叉評審 | 真實輸出；「…」表示省略咗嘅段落*
 
 ## 對照 1：退款要求（minimax-m3，C15）
 **客人：** 我買咗產品想退款，點解唔得？
@@ -38,4 +38,4 @@
 *kimi-k3，純寫作 skill（無 overlay）：「非常抱歉」「再次致歉」官腔堆砌 → 認錯直接 + 即刻行動*
 
 ---
-QC note：Glow Lab 係 eval 虛構品牌（GCA 已做匿名化）。README 出街時可保留（佢係測試場景唔係真客戶）。
+註：Glow Lab 係評測用嘅虛構品牌，唔係真實客戶。
